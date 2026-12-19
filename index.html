@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="flex min-h-screen w-screen">
+
+
+        <aside class="w-64 h-screen bg-white border-r border-gray-200 p-6 flex flex-col justify-between">
+
+            <!-- Top section -->
+            <div>
+                <!-- Logo -->
+                <div class="mb-10">
+                    <h1 class="text-xl font-bold text-blue-600">
+                        Study Dashboard
+                    </h1>
+                </div>
+
+                <nav class="space-y-4">
+                    <a href="#" class="block p-3 rounded-lg bg-blue-50 text-blue-600 font-medium">
+                        Overview
+                    </a>
+
+                    <a href="#" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                        All Topics
+                    </a>
+                    <a href="#" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                        Completed
+                    </a>
+                    <a href="#" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                        My Tasks
+                    </a>
+                </nav>
+            </div>
+
+            <div class="space-y-3">
+
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <span>⚙️</span>
+                    Settings
+                </a>
+
+                <div class="border-t border-gray-200 pt-4">
+                    <p class="font-semibold text-gray-800">
+                        Kalid
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        Student
+                    </p>
+                </div>
+            </div>
+
+        </aside>
+
+        <div class="flex flex-1 flex-col">
+            <header
+                class="sticky top-0 z-10 flex items-center justify-between gap-6 border-b border-gray-200 bg-white px-8 py-4">
+
+                <!-- Left: Title and welcome message -->
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">
+                        Study Dashboard
+                    </h1>
+
+                    <p class="text-sm text-gray-500">
+                        Welcome back, Student!
+                    </p>
+                </div>
+
+                <!-- Right: Search, notification and profile -->
+                <div class="flex items-center gap-6">
+
+                    <!-- Search bar -->
+                    <div class="flex items-center gap-3 rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5">
+                        <svg class="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7" stroke-width="2" />
+                            <path d="m16 16 4 4" stroke-width="2" />
+                        </svg>
+
+                        <input type="text" placeholder="Search study materials..."
+                            class="w-48 bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400">
+                    </div>
+
+                    <!-- Notification -->
+                    <button class="relative text-gray-600 hover:text-blue-600" aria-label="Notifications">
+
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M10 21h4" stroke-width="1.8" />
+                        </svg>
+
+                        <span class="absolute right-0 top-0 h-2 w-2 rounded-full bg-blue-600"></span>
+                    </button>
+
+                    <!-- Profile -->
+                    <div
+                        class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">
+                        S
+                    </div>
+
+                </div>
+            </header>
+            <main class="flex-1 p-8 bg-gray-50">
+                <section id="overview" class="space-y-8">
+
+                    <!-- Statistics Cards -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+                        <!-- Total Topics -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm text-gray-600">Total Topics</p>
+                                <div class="bg-indigo-50 text-indigo-600 p-2 rounded-lg">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                            d="M12 7v14m0-14C10.5 5.8 8.5 5 6 5S1.5 5.8 0 7v14c1.5-1.2 3.5-2 6-2s4.5.8 6 2m0-14c1.5-1.2 3.5-2 6-2s4.5.8 6 2v14c-1.5-1.2-3.5-2-6-2s-4.5.8-6 2" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <h2 class="text-3xl font-bold text-gray-900 mt-4">12</h2>
+                            <p class="text-sm text-gray-500 mt-1">Across 5 core categories</p>
+                        </div>
+
+                        <!-- Completed Topics -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm text-gray-600">Completed Topics</p>
+                                <div class="bg-emerald-50 text-emerald-600 p-2 rounded-lg">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                            d="M9 12l2 2 4-4m5 2a8 8 0 1 1-16 0 8 8 0 0 1 16 0z" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <h2 class="text-3xl font-bold text-gray-900 mt-4">5</h2>
+                            <p class="text-sm text-gray-500 mt-1">7 topics remaining</p>
+                        </div>
+
+                        <!-- Completion Rate -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm text-gray-600">Completion Rate</p>
+                                <div class="bg-violet-50 text-violet-600 p-2 rounded-lg">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                            d="M3 17l6-6 4 4 8-8m-6 0h6v6" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <h2 class="text-3xl font-bold text-gray-900 mt-4">42%</h2>
+                            <p class="text-sm text-gray-500 mt-1">Steady weekly momentum</p>
+                        </div>
+
+                        <!-- Average Difficulty -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm text-gray-600">Average Difficulty</p>
+                                <div class="bg-amber-50 text-amber-600 p-2 rounded-lg">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                            d="M12 14l4-4m-4 4l-4-4m4 4V3m0 11a9 9 0 1 0 9 9" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <h2 class="text-3xl font-bold text-gray-900 mt-4">3.2/5</h2>
+                            <p class="text-sm text-gray-500 mt-1">Balanced challenge level</p>
+                        </div>
+
+                    </div>
+
+                    <!-- Overall Study Progress -->
+<div class="w-full bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+
+    <!-- Progress heading -->
+    <div class="flex items-center justify-between mb-2">
+        <div>
+            <h2 class="text-base font-semibold text-gray-900">
+                Overall Study Progress
+            </h2>
+
+            <p class="text-sm text-gray-500 mt-1">
+                5 of 12 topics completed toward your current learning milestone
+            </p>
+        </div>
+
+        <span class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+            42%
+        </span>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="w-full h-3 bg-indigo-100 rounded-full overflow-hidden mt-6">
+        <div class="h-full w-[42%] bg-indigo-700 rounded-full"></div>
+    </div>
+
+</div>
+
+                </section>
+                <section id="study-topics">
+
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
