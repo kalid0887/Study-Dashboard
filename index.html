@@ -1,3 +1,9 @@
+<!-- 
+git remote add origin https://github.com/kalid0887/Study-Dashboard.git
+git branch -M main
+git push -u origin main 
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,11 +15,10 @@
 </head>
 
 <body>
-    <div class="flex min-h-screen w-screen">
+    <div class="flex min-h-screen w-full">
 
-
-        <aside class="w-64 h-screen bg-white border-r border-gray-200 p-6 flex flex-col justify-between">
-
+        <aside
+            class="hidden md:flex sticky top-0 h-screen w-64 shrink-0 bg-white border-r border-gray-200 p-6 flex-col justify-between">
             <!-- Top section -->
             <div>
                 <!-- Logo -->
@@ -23,18 +28,18 @@
                     </h1>
                 </div>
 
-                <nav class="space-y-4">
-                    <a href="#" class="block p-3 rounded-lg bg-blue-50 text-blue-600 font-medium">
+                <nav class="space-y-2">
+                    <a href="#" class="block p-2 rounded-lg bg-blue-50 text-blue-600 font-medium">
                         Overview
                     </a>
 
-                    <a href="#" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <a href="#" class="block p-2 rounded-lg text-gray-600 hover:bg-gray-100">
                         All Topics
                     </a>
-                    <a href="#" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <a href="#" class="block p-2 rounded-lg text-gray-600 hover:bg-gray-100">
                         Completed
                     </a>
-                    <a href="#" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <a href="#" class="block p-2 rounded-lg text-gray-600 hover:bg-gray-100">
                         My Tasks
                     </a>
                 </nav>
@@ -59,11 +64,64 @@
 
         </aside>
 
-        <div class="flex flex-1 flex-col">
+        <div class="flex min-w-0 flex-1 flex-col w-0">
             <header
-                class="sticky top-0 z-10 flex items-center justify-between gap-6 border-b border-gray-200 bg-white px-8 py-4">
-
+                class="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3 sm:px-8">
                 <!-- Left: Title and welcome message -->
+                <!-- Mobile Menu -->
+                <details class="relative md:hidden">
+
+                    <summary class="list-none cursor-pointer p-2 rounded-lg
+                    text-gray-700 hover:bg-gray-100">
+
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+
+                        </svg>
+
+                    </summary>
+
+                    <!-- Mobile Navigation Drawer -->
+                    <div class="absolute left-0 top-full mt-3 z-50 w-64
+                bg-white border border-gray-200 rounded-xl
+                shadow-lg p-4">
+
+                        <nav class="space-y-2">
+
+                            <a href="#overview" class="block p-3 rounded-lg bg-indigo-50 text-indigo-700 font-medium">
+                                Overview
+                            </a>
+
+                            <a href="#study-topics" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                                All Topics
+                            </a>
+
+                            <a href="#study-topics" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                                Completed
+                            </a>
+
+                            <a href="#study-topics" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                                My Tasks
+                            </a>
+
+                            <div class="border-t border-gray-200 pt-3">
+                                <a href="#" class="block p-3 rounded-lg text-gray-600 hover:bg-gray-100">
+                                    ⚙️ Settings
+                                </a>
+                            </div>
+
+                            <div class="border-t border-gray-200 pt-3 px-3">
+                                <p class="font-semibold text-gray-800">Kalid</p>
+                                <p class="text-sm text-gray-500">Student</p>
+                            </div>
+
+                        </nav>
+
+                    </div>
+
+                </details>
                 <div>
                     <h1 class="text-2xl font-bold text-gray-900">
                         Study Dashboard
@@ -75,17 +133,18 @@
                 </div>
 
                 <!-- Right: Search, notification and profile -->
-                <div class="flex items-center gap-6">
+                <div class="flex w-full min-w-0 items-center gap-3 sm:w-auto sm:gap-6">
 
                     <!-- Search bar -->
-                    <div class="flex items-center gap-3 rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5">
+                    <div class="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-gray-300 bg-gray-50 px-3 py-2.5 sm:flex-initial focus-within:border-indigo-600
+            focus-within:ring-1 focus-within:ring-indigo-600">
                         <svg class="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <circle cx="11" cy="11" r="7" stroke-width="2" />
                             <path d="m16 16 4 4" stroke-width="2" />
                         </svg>
 
                         <input type="text" placeholder="Search study materials..."
-                            class="w-48 bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400">
+                            class="w-full min-w-0 bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400">
                     </div>
 
                     <!-- Notification -->
@@ -108,11 +167,11 @@
 
                 </div>
             </header>
-            <main class="flex-1 p-8 bg-gray-50">
-                <section id="overview" class="space-y-8">
+<main class="min-w-0 w-full flex-1 p-4 sm:p-6 lg:p-8">
+                    <section id="overview" class="space-y-8">
 
                     <!-- Statistics Cards -->
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-4">
 
                         <!-- Total Topics -->
                         <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
@@ -181,36 +240,212 @@
                     </div>
 
                     <!-- Overall Study Progress -->
-<div class="w-full bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <div class="w-full bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
 
-    <!-- Progress heading -->
-    <div class="flex items-center justify-between mb-2">
-        <div>
-            <h2 class="text-base font-semibold text-gray-900">
-                Overall Study Progress
-            </h2>
+                        <!-- Progress heading -->
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <h2 class="text-base font-semibold text-gray-900">
+                                    Overall Study Progress
+                                </h2>
 
-            <p class="text-sm text-gray-500 mt-1">
-                5 of 12 topics completed toward your current learning milestone
-            </p>
-        </div>
+                                <p class="text-sm text-gray-500 mt-1">
+                                    5 of 12 topics completed toward your current learning milestone
+                                </p>
+                            </div>
 
-        <span class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
-            42%
-        </span>
-    </div>
+                            <span class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+                                42%
+                            </span>
+                        </div>
 
-    <!-- Progress bar -->
-    <div class="w-full h-3 bg-indigo-100 rounded-full overflow-hidden mt-6">
-        <div class="h-full w-[42%] bg-indigo-700 rounded-full"></div>
-    </div>
+                        <!-- Progress bar -->
+                        <div class="w-full h-3 bg-indigo-100 rounded-full overflow-hidden mt-6">
+                            <div class="h-full w-[42%] bg-indigo-700 rounded-full"></div>
+                        </div>
 
-</div>
+                    </div>
 
                 </section>
                 <section id="study-topics">
+                    <section id="study-topics" class="mt-10 space-y-6">
 
-                </section>
+                        <!-- Section Heading -->
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">
+                                My Study Topics
+                            </h2>
+
+                            <p class="text-sm text-gray-500 mt-1">
+                                Organize, filter, and track your learning modules
+                            </p>
+                        </div>
+
+                        <!-- Search and Filter Toolbar -->
+                        <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3
+       bg-white border border-gray-200 rounded-xl p-4">
+
+                            <!-- Search Input -->
+                            <div class="flex flex-1 items-center gap-3 border border-gray-300
+                    rounded-lg px-3 py-2.5 bg-gray-50 focus-within:border-indigo-600
+            focus-within:ring-1 focus-within:ring-indigo-600">
+
+                                <svg class="w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <circle cx="11" cy="11" r="7" stroke-width="1.8" />
+                                    <path d="m16 16 4 4" stroke-width="1.8" />
+                                </svg>
+
+                                <input type="search" placeholder="Search topics by title or keyword..." class="w-full bg-transparent text-sm outline-none
+                       placeholder:text-gray-400">
+                            </div>
+
+                            <!-- Category Filter -->
+                            <!-- <select class="border border-gray-300 rounded-lg px-3 py-2.5
+                   bg-gray-50 text-sm text-gray-700 outline-none"> -->
+                            <!-- Category + Sorting (side by side on mobile) -->
+<div class="grid grid-cols-2 gap-3 lg:contents">
+
+    <!-- Category Filter -->
+    <select class="w-full min-w-0 border border-gray-300 rounded-lg px-2 py-2.5
+           bg-gray-50 text-sm text-gray-700 outline-none
+           focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600">
+        <option value="all">All Categories</option>
+        <option value="javascript">JavaScript</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="git">Git</option>
+        <option value="backend">Backend</option>
+    </select>
+
+    <!-- Sorting -->
+    <select class="w-full min-w-0 border border-gray-300 rounded-lg px-2 py-2.5
+           bg-gray-50 text-sm text-gray-700 outline-none
+           focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600">
+        <option value="newest">Newest</option>
+        <option value="easiest">Easiest</option>
+        <option value="alphabetical">Alphabetical</option>
+    </select>
+
+</div>
+
+                            <!-- Add Study Task Button -->
+                            <button type="button" class="flex items-center justify-center gap-2
+                   bg-indigo-700 hover:bg-indigo-800 text-white
+                   font-medium text-sm px-5 py-2.5 rounded-lg
+                   transition-colors whitespace-nowrap">
+
+                                <span class="text-lg">+</span>
+                                Add Study Task
+
+                            </button>
+
+                        </div>
+                        <!-- Study Topics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Topic Card -->
+                            <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+
+                                <!-- Category and Status -->
+                                <div class="flex items-center justify-between mb-4">
+
+                                    <span
+                                        class="text-xs font-medium text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+                                        JavaScript
+                                    </span>
+
+                                    <span
+                                        class="text-xs font-medium text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+                                        ✓ Completed
+                                    </span>
+
+                                </div>
+
+                                <!-- Topic Information -->
+                                <div class="mb-4">
+
+                                    <h3 class="text-base font-bold text-gray-900 mb-1">
+                                        Closures & Lexical Scope
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600 leading-relaxed">
+                                        Understand how inner functions retain access to outer
+                                        variable environments.
+                                    </p>
+
+                                </div>
+
+                                <!-- Difficulty and Study Time -->
+                                <div class="flex items-center justify-between text-sm mb-4">
+
+                                    <!-- Difficulty -->
+                                    <div class="flex items-center gap-2">
+
+                                        <div class="flex gap-1 text-indigo-700">
+                                            <span>●</span>
+                                            <span>●</span>
+                                            <span>●</span>
+                                            <span>●</span>
+                                            <span class="text-gray-200">●</span>
+                                        </div>
+
+                                        <span class="text-gray-700">4/5</span>
+
+                                    </div>
+
+                                    <!-- Study Time -->
+                                    <div class="flex items-center gap-1 text-gray-600">
+
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                                            <circle cx="12" cy="12" r="9" stroke-width="1.8" />
+                                            <path d="M12 7v5l3 2" stroke-width="1.8" stroke-linecap="round" />
+
+                                        </svg>
+
+                                        <span>45 min</span>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Divider -->
+                                <div class="border-t border-gray-200 pt-4">
+
+                                    <div class="flex items-center justify-between">
+
+                                        <!-- Completion Button -->
+                                        <button type="button" class="flex items-center gap-2 bg-indigo-50
+                           hover:bg-indigo-100 text-gray-700
+                           text-sm px-3 py-2 rounded-lg transition">
+
+                                            <span>↶</span>
+                                            Mark Incomplete
+
+                                        </button>
+
+                                        <!-- Delete Button -->
+                                        <button type="button" aria-label="Delete topic"
+                                            class="text-gray-400 hover:text-red-600 transition">
+
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                    d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3" />
+
+                                            </svg>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
             </main>
         </div>
     </div>
