@@ -1,0 +1,103 @@
+
+[
+    {
+        "id": 1,
+        "title": "Closures and Lexical Scope",
+        "description": "Understand how inner functions retain access to outer variable environments.",
+        "category": "javascript",
+        "difficulty": 4,
+        "studyTime": 45,
+        "completed": true,
+        "createdAt": "2026-12-24"
+    },
+    {
+        "id": 2,
+        "title": "JavaScript DOM Manipulation",
+        "description": "Learn how to select, modify, create, and remove HTML elements using JavaScript.",
+        "category": "javascript",
+        "difficulty": 3,
+        "studyTime": 60,
+        "completed": false,
+        "createdAt": "2026-12-24"
+    },
+    {
+        "id": 3,
+        "title": "JavaScript Array Methods",
+        "description": "Practice map, filter, find, reduce, forEach, and other useful array methods.",
+        "category": "javascript",
+        "difficulty": 3,
+        "studyTime": 50,
+        "completed": false,
+        "createdAt": "2026-12-25"
+    },
+    {
+        "id": 4,
+        "title": "Asynchronous JavaScript",
+        "description": "Understand callbacks, promises, async and await, and handling asynchronous operations.",
+        "category": "javascript",
+        "difficulty": 5,
+        "studyTime": 75,
+        "completed": false,
+        "createdAt": "2026-12-25"
+    },
+    {
+        "id": 5,
+        "title": "Python Object-Oriented Programming",
+        "description": "Study classes, objects, inheritance, encapsulation, polymorphism, and abstraction.",
+        "category": "python",
+        "difficulty": 4,
+        "studyTime": 60,
+        "completed": true,
+        "createdAt": "2026-12-25"
+    },
+    {
+        "id": 6,
+        "title": "Python Data Structures",
+        "description": "Practice lists, tuples, dictionaries, sets, stacks, and queues.",
+        "category": "python",
+        "difficulty": 3,
+        "studyTime": 45,
+        "completed": false,
+        "createdAt": "2026-12-26"
+    },
+    {
+        "id": 7,
+        "title": "Sorting Algorithms",
+        "description": "Understand bubble sort, selection sort, insertion sort, and counting sort.",
+        "category": "algorithms",
+        "difficulty": 4,
+        "studyTime": 60,
+        "completed": false,
+        "createdAt": "2026-12-26"
+    },
+    {
+        "id": 8,
+        "title": "Time and Space Complexity",
+        "description": "Learn Big O notation and analyze the efficiency of algorithms.",
+        "category": "algorithms",
+        "difficulty": 5,
+        "studyTime": 55,
+        "completed": false,
+        "createdAt": "2026-12-26"
+    },
+    {
+        "id": 9,
+        "title": "HTTP and REST APIs",
+        "description": "Understand HTTP methods, status codes, API requests, and responses.",
+        "category": "web development",
+        "difficulty": 3,
+        "studyTime": 50,
+        "completed": true,
+        "createdAt": "2026-12-27"
+    },
+    {
+        "id": 10,
+        "title": "Computer Networking Fundamentals",
+        "description": "Study IP addressing, subnetting, TCP, UDP, DNS, and network protocols.",
+        "category": "networking",
+        "difficulty": 4,
+        "studyTime": 65,
+        "completed": false,
+        "createdAt": "2026-12-27"
+    }
+]

@@ -1,7 +1,7 @@
 <!-- 
-git remote add origin https://github.com/kalid0887/Study-Dashboard.git
-git branch -M main
-git push -u origin main 
+git add .
+git commit -m "feat: add study topics section and improve responsive dashboard layout"
+git push
 -->
 
 <!DOCTYPE html>
@@ -167,11 +167,11 @@ git push -u origin main
 
                 </div>
             </header>
-<main class="min-w-0 w-full flex-1 p-4 sm:p-6 lg:p-8">
-                    <section id="overview" class="space-y-8">
+            <main class="min-w-0 w-full flex-1 p-4 sm:p-6 lg:p-8">
+                <section id="overview" class="space-y-8">
 
                     <!-- Statistics Cards -->
-<div class="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-4">
 
                         <!-- Total Topics -->
                         <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
@@ -267,7 +267,6 @@ git push -u origin main
                     </div>
 
                 </section>
-                <section id="study-topics">
                     <section id="study-topics" class="mt-10 space-y-6">
 
                         <!-- Section Heading -->
@@ -304,30 +303,30 @@ git push -u origin main
                             <!-- <select class="border border-gray-300 rounded-lg px-3 py-2.5
                    bg-gray-50 text-sm text-gray-700 outline-none"> -->
                             <!-- Category + Sorting (side by side on mobile) -->
-<div class="grid grid-cols-2 gap-3 lg:contents">
+                            <div class="grid grid-cols-2 gap-3 lg:contents">
 
-    <!-- Category Filter -->
-    <select class="w-full min-w-0 border border-gray-300 rounded-lg px-2 py-2.5
+                                <!-- Category Filter -->
+                                <select class="w-full min-w-0 border border-gray-300 rounded-lg px-2 py-2.5
            bg-gray-50 text-sm text-gray-700 outline-none
            focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600">
-        <option value="all">All Categories</option>
-        <option value="javascript">JavaScript</option>
-        <option value="html">HTML</option>
-        <option value="css">CSS</option>
-        <option value="git">Git</option>
-        <option value="backend">Backend</option>
-    </select>
+                                    <option value="all">All Categories</option>
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="html">HTML</option>
+                                    <option value="css">CSS</option>
+                                    <option value="git">Git</option>
+                                    <option value="backend">Backend</option>
+                                </select>
 
-    <!-- Sorting -->
-    <select class="w-full min-w-0 border border-gray-300 rounded-lg px-2 py-2.5
+                                <!-- Sorting -->
+                                <select class="w-full min-w-0 border border-gray-300 rounded-lg px-2 py-2.5
            bg-gray-50 text-sm text-gray-700 outline-none
            focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600">
-        <option value="newest">Newest</option>
-        <option value="easiest">Easiest</option>
-        <option value="alphabetical">Alphabetical</option>
-    </select>
+                                    <option value="newest">Newest</option>
+                                    <option value="easiest">Easiest</option>
+                                    <option value="alphabetical">Alphabetical</option>
+                                </select>
 
-</div>
+                            </div>
 
                             <!-- Add Study Task Button -->
                             <button type="button" class="flex items-center justify-center gap-2
@@ -342,7 +341,7 @@ git push -u origin main
 
                         </div>
                         <!-- Study Topics Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        <div id="topics-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                             <!-- Topic Card -->
                             <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
 
@@ -450,7 +449,7 @@ git push -u origin main
         </div>
     </div>
 
-    <script src="/js/app.js"></script>
+    <script type="module" src="/js/app.js"></script>
 </body>
 
 </html>
