@@ -2,15 +2,71 @@ const topicsContainer = document.querySelector("#topics-container")
 
 let currentTopics = []
 
-export function renderTopics(topics){
-    
-    currentTopics = topics
+// implement search function 
+const searchInput = document.querySelector("#topic-search");
+
+const categoryFilter = document.querySelector("#category-filter")
+const sortFilter = document.querySelector("#sort-filter")
+function applyFilters() {
+
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const selectedCategory = categoryFilter.value;
+    const selectedSort = sortFilter.value;
+
+    let filteredTopics = currentTopics.filter(topic => {
+
+        const matchesSearch =
+            topic.title.toLowerCase().includes(searchTerm) ||
+            topic.description.toLowerCase().includes(searchTerm);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            topic.category.toLowerCase() === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    // Sorting
+    if (selectedSort === "newest") {
+
+        filteredTopics.sort((a, b) =>
+            new Date(b.createdAt) - new Date(a.createdAt)
+        );
+
+    } else if (selectedSort === "easiest") {
+
+        filteredTopics.sort((a, b) =>
+            a.difficulty - b.difficulty
+        );
+
+    } else if (selectedSort === "alphabetical") {
+
+        filteredTopics.sort((a, b) =>
+            a.title.localeCompare(b.title)
+        );
+
+    }
+
+    renderTopics(filteredTopics, false);
+}
+searchInput.addEventListener("input", applyFilters);
+
+categoryFilter.addEventListener("change", applyFilters);
+sortFilter.addEventListener("change", applyFilters);
+
+
+export function renderTopics(topics, updateCurrent = true) {
+
+    if (updateCurrent){
+        currentTopics = topics
+    }
 
     topicsContainer.innerHTML = ""
 
 
     topics.forEach(topic => {
-    topicsContainer.innerHTML += `
+        topicsContainer.innerHTML += `
         <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
 
             <!-- Category and Status -->
@@ -98,13 +154,13 @@ export function renderTopics(topics){
 
         </div>
     `;
-});
+    });
 
-    
+
 }
 
 
-topicsContainer.addEventListener("click", function(event) {
+topicsContainer.addEventListener("click", function (event) {
     const button = event.target.closest("button[data-id]");
 
     if (!button) return;
@@ -112,20 +168,20 @@ topicsContainer.addEventListener("click", function(event) {
     const topicId = Number(button.dataset.id);
     const action = button.dataset.action;
 
-  if (action === "delete") {
+    if (action === "delete") {
 
-    if (currentTopics.length > 1) {
+        if (currentTopics.length > 1) {
 
-        currentTopics = currentTopics.filter(
-            topic => topic.id !== topicId
-        );
+            currentTopics = currentTopics.filter(
+                topic => topic.id !== topicId
+            );
 
-        renderTopics(currentTopics);
+            renderTopics(currentTopics);
 
-    } else {
-        alert("You must have at least one study topic!");
+        } else {
+            alert("You must have at least one study topic!");
+        }
     }
-}
 
     const topic = currentTopics.find(topic => topic.id === topicId);
 

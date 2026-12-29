@@ -281,65 +281,72 @@ git push
                         </div>
 
                         <!-- Search and Filter Toolbar -->
-                        <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3
-       bg-white border border-gray-200 rounded-xl p-4">
+                        
+<!-- Search and Filter Toolbar -->
+<div class="grid grid-cols-2 lg:grid-cols-[minmax(0,1fr)_155px_155px_auto]
+            items-center gap-3
+            bg-white border border-gray-200 rounded-xl p-4">
 
-                            <!-- Search Input -->
-                            <div class="flex flex-1 items-center gap-3 border border-gray-300
-                    rounded-lg px-3 py-2.5 bg-gray-50 focus-within:border-indigo-600
-            focus-within:ring-1 focus-within:ring-indigo-600">
+    <!-- Search Input -->
+    <div class="col-span-2 lg:col-span-1 min-w-0
+                flex items-center gap-3 border border-gray-300
+                rounded-lg px-3 py-2.5 bg-gray-50
+                focus-within:border-indigo-600
+                focus-within:ring-1 focus-within:ring-indigo-600">
 
-                                <svg class="w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <circle cx="11" cy="11" r="7" stroke-width="1.8" />
-                                    <path d="m16 16 4 4" stroke-width="1.8" />
-                                </svg>
+        <svg class="w-5 h-5 text-gray-500 shrink-0"
+             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" stroke-width="1.8" />
+            <path d="m16 16 4 4" stroke-width="1.8" />
+        </svg>
 
-                                <input type="search" placeholder="Search topics by title or keyword..." class="w-full bg-transparent text-sm outline-none
-                       placeholder:text-gray-400">
-                            </div>
+        <input
+            type="search"
+            id="topic-search"
+            placeholder="Search topics by title or keyword..."
+            class="w-full min-w-0 bg-transparent text-sm outline-none
+                   placeholder:text-gray-400"
+        >
+    </div>
 
-                            <!-- Category Filter -->
-                            <!-- <select class="border border-gray-300 rounded-lg px-3 py-2.5
-                   bg-gray-50 text-sm text-gray-700 outline-none"> -->
-                            <!-- Category + Sorting (side by side on mobile) -->
-                            <div class="grid grid-cols-2 gap-3 lg:contents">
+    <!-- Category Filter -->
+    <select id="category-filter" class="w-full min-w-0 border border-gray-300 rounded-lg
+                   px-3 py-2.5 bg-gray-50 text-sm text-gray-700 outline-none
+                   focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600">
 
-                                <!-- Category Filter -->
-                                <select class="w-full min-w-0 border border-gray-300 rounded-lg px-2 py-2.5
-           bg-gray-50 text-sm text-gray-700 outline-none
-           focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600">
-                                    <option value="all">All Categories</option>
-                                    <option value="javascript">JavaScript</option>
-                                    <option value="html">HTML</option>
-                                    <option value="css">CSS</option>
-                                    <option value="git">Git</option>
-                                    <option value="backend">Backend</option>
-                                </select>
+        <option value="all">All Categories</option>
+        <option value="javascript">JavaScript</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="git">Git</option>
+        <option value="backend">Backend</option>
+    </select>
 
-                                <!-- Sorting -->
-                                <select class="w-full min-w-0 border border-gray-300 rounded-lg px-2 py-2.5
-           bg-gray-50 text-sm text-gray-700 outline-none
-           focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600">
-                                    <option value="newest">Newest</option>
-                                    <option value="easiest">Easiest</option>
-                                    <option value="alphabetical">Alphabetical</option>
-                                </select>
+    <!-- Sorting -->
+    <select id="sort-filter" class="w-full min-w-0 border border-gray-300 rounded-lg
+                   px-3 py-2.5 bg-gray-50 text-sm text-gray-700 outline-none
+                   focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600">
 
-                            </div>
+        <option value="newest">Newest</option>
+        <option value="easiest">Easiest</option>
+        <option value="alphabetical">Alphabetical</option>
+    </select>
 
-                            <!-- Add Study Task Button -->
-                            <button type="button" class="flex items-center justify-center gap-2
+    <!-- Add Study Task Button -->
+    <button type="button"
+            class="col-span-2 lg:col-span-1
+                   flex items-center justify-center gap-2
                    bg-indigo-700 hover:bg-indigo-800 text-white
                    font-medium text-sm px-5 py-2.5 rounded-lg
                    transition-colors whitespace-nowrap">
 
-                                <span class="text-lg">+</span>
-                                Add Study Task
+        <span class="text-lg">+</span>
+        Add Study Task
 
-                            </button>
+    </button>
 
-                        </div>
+</div>
+
                         <!-- Study Topics Grid -->
                         <div id="topics-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                             <!-- Topic Card -->
