@@ -79,16 +79,111 @@ searchInput.addEventListener("input", applyFilters);
 categoryFilter.addEventListener("change", applyFilters);
 sortFilter.addEventListener("change", applyFilters);
 
+
+const titleInput = document.querySelector("#topic-title");
+const descriptionInput = document.querySelector("#topic-description");
+const categoryInput = document.querySelector("#topic-category");
+const difficultyInput = document.querySelector("#topic-difficulty");
+const studyTimeInput = document.querySelector("#topic-study-time");
+
+// Error elements
+const titleError = document.querySelector("#title-error");
+const descriptionError = document.querySelector("#description-error");
+const categoryError = document.querySelector("#category-error");
+const difficultyError = document.querySelector("#difficulty-error");
+const studyTimeError = document.querySelector("#study-time-error");
+
+// Display error
+function showError(input, errorElement, message) {
+    errorElement.innerHTML = message;
+    errorElement.classList.remove("hidden");
+
+    input.classList.add("border-red-500");
+    input.classList.remove("border-gray-300");
+}
+
+// Clear error
+function clearError(input, errorElement) {
+    errorElement.innerHTML = "";
+    errorElement.classList.add("hidden");
+
+    input.classList.remove("border-red-500");
+    input.classList.add("border-gray-300");
+}
+
+// Form submission
 topicForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
+    let isValid = true;
+
+    // Clear previous errors
+    clearError(titleInput, titleError);
+    clearError(descriptionInput, descriptionError);
+    clearError(categoryInput, categoryError);
+    clearError(difficultyInput, difficultyError);
+    clearError(studyTimeInput, studyTimeError);
+
+    // 1. Validate title
+    const title = titleInput.value.trim();
+
+    if (title === "") {
+        showError(titleInput, titleError,
+            "Topic title cannot be empty!");
+        isValid = false;
+    }
+
+    // 2. Validate description
+    const description = descriptionInput.value.trim();
+
+    if (description === "") {
+        showError(descriptionInput, descriptionError,
+            "Description cannot be empty!");
+        isValid = false;
+    }
+
+    // 3. Validate category
+    const category = categoryInput.value;
+
+    if (category === "") {
+        showError(categoryInput, categoryError,
+            "Please select a category!");
+        isValid = false;
+    }
+
+    // 4. Validate difficulty
+    const difficulty = Number(difficultyInput.value);
+
+    if (!Number.isInteger(difficulty) ||
+        difficulty < 1 || difficulty > 5) {
+
+        showError(difficultyInput, difficultyError,
+            "Difficulty must be between 1 and 5!");
+        isValid = false;
+    }
+
+    // 5. Validate study time
+    const studyTime = Number(studyTimeInput.value);
+
+    if (studyTimeInput.value.trim() === "" ||
+        !Number.isFinite(studyTime) || studyTime <= 0) {
+
+        showError(studyTimeInput, studyTimeError,
+            "Study time must be greater than zero!");
+        isValid = false;
+    }
+
+    // Stop if validation fails
+    if (!isValid) return;
+
+    // Create new topic
     const newTopic = {
         id: Math.max(0, ...currentTopics.map(topic => topic.id)) + 1,
-        title: document.querySelector("#topic-title").value.trim(),
-        description: document.querySelector("#topic-description").value.trim(),
-        category: document.querySelector("#topic-category").value,
-        difficulty: Number(document.querySelector("#topic-difficulty").value),
-        studyTime: Number(document.querySelector("#topic-study-time").value),
+        title: title,
+        description: description,
+        category: category,
+        difficulty: difficulty,
+        studyTime: studyTime,
         completed: false,
         createdAt: new Date().toISOString()
     };
@@ -100,13 +195,81 @@ topicForm.addEventListener("submit", function(event) {
 
     applyFilters();
 });
+
+titleInput.addEventListener("input", () => {
+    if (titleInput.value.trim() !== "") {
+        clearError(titleInput, titleError);
+    }
+});
+
+descriptionInput.addEventListener("input", () => {
+    if (descriptionInput.value.trim() !== "") {
+        clearError(descriptionInput, descriptionError);
+    }
+});
+
+categoryInput.addEventListener("change", () => {
+    if (categoryInput.value !== "") {
+        clearError(categoryInput, categoryError);
+    }
+});
+
+difficultyInput.addEventListener("change", () => {
+    clearError(difficultyInput, difficultyError);
+});
+
+studyTimeInput.addEventListener("input", () => {
+    if (Number(studyTimeInput.value) > 0) {
+        clearError(studyTimeInput, studyTimeError);
+    }
+});
+
+
 export function renderTopics(topics, updateCurrent = true) {
 
     if (updateCurrent){
         currentTopics = topics
     }
 
-    topicsContainer.innerHTML = ""
+    topicsContainer.innerHTML = "";
+    if (topics.length === 0) {
+    topicsContainer.innerHTML = `
+        <div class="col-span-full bg-white border border-gray-200 rounded-xl
+                    min-h-[270px] flex flex-col items-center justify-center
+                    text-center p-6">
+
+            <div class="w-14 h-14 rounded-full bg-indigo-50 flex
+                        items-center justify-center mb-4">
+                <!-- Search icon -->
+                <svg class="w-6 h-6 text-indigo-600"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="10.5" cy="10.5" r="6.5" stroke-width="1.8"/>
+                    <path d="m16 16 4 4M8 8l5 5m0-5-5 5"
+                          stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h3 class="text-base font-bold text-gray-900 mb-1">
+                No study topics found
+            </h3>
+
+            <p class="text-sm text-gray-600 max-w-md mb-4">
+                No topics match your current search or category filter.
+                Try adjusting your filters or add a new study task.
+            </p>
+
+            <button id="clear-filters-btn"
+                    class="flex items-center gap-2 bg-indigo-50
+                           hover:bg-indigo-100 text-indigo-900
+                           text-sm font-medium px-4 py-2 rounded-lg">
+                Clear Filters
+            </button>
+
+        </div>
+    `;
+
+    return;
+}
 
 
     topics.forEach(topic => {
@@ -227,6 +390,18 @@ topicsContainer.addEventListener("click", function (event) {
     }
 
     return;
+}
+
+const clearFiltersBtn = document.querySelector("#clear-filters-btn");
+
+if (clearFiltersBtn) {
+    clearFiltersBtn.addEventListener("click", function() {
+        searchInput.value = "";
+        categoryFilter.value = "all";
+        sortFilter.value = "newest";
+
+        applyFilters();
+    });
 }
     const topic = currentTopics.find(topic => topic.id === topicId);
 
