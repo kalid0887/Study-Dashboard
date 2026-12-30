@@ -7,6 +7,30 @@ const searchInput = document.querySelector("#topic-search");
 
 const categoryFilter = document.querySelector("#category-filter")
 const sortFilter = document.querySelector("#sort-filter")
+const addTopicBtn = document.querySelector("#add-topic-btn")
+const topicModal = document.querySelector("#topic-modal");
+const closeModalBtn = document.querySelector("#close-modal-btn");
+const cancelModalBtn = document.querySelector("#cancel-modal-btn");
+const topicForm = document.querySelector("#topic-form");
+
+
+// Open modal
+addTopicBtn.addEventListener("click", function() {
+    topicModal.classList.remove("hidden");
+});
+
+// Close modal
+closeModalBtn.addEventListener("click", function() {
+    topicModal.classList.add("hidden");
+});
+
+// Cancel modal
+cancelModalBtn.addEventListener("click", function() {
+    topicModal.classList.add("hidden");
+});
+
+
+
 function applyFilters() {
 
     const searchTerm = searchInput.value.toLowerCase().trim();
@@ -55,7 +79,27 @@ searchInput.addEventListener("input", applyFilters);
 categoryFilter.addEventListener("change", applyFilters);
 sortFilter.addEventListener("change", applyFilters);
 
+topicForm.addEventListener("submit", function(event) {
+    event.preventDefault();
 
+    const newTopic = {
+        id: Math.max(0, ...currentTopics.map(topic => topic.id)) + 1,
+        title: document.querySelector("#topic-title").value.trim(),
+        description: document.querySelector("#topic-description").value.trim(),
+        category: document.querySelector("#topic-category").value,
+        difficulty: Number(document.querySelector("#topic-difficulty").value),
+        studyTime: Number(document.querySelector("#topic-study-time").value),
+        completed: false,
+        createdAt: new Date().toISOString()
+    };
+
+    currentTopics.push(newTopic);
+
+    topicForm.reset();
+    topicModal.classList.add("hidden");
+
+    applyFilters();
+});
 export function renderTopics(topics, updateCurrent = true) {
 
     if (updateCurrent){
@@ -170,19 +214,20 @@ topicsContainer.addEventListener("click", function (event) {
 
     if (action === "delete") {
 
-        if (currentTopics.length > 1) {
+    if (currentTopics.length > 1) {
 
-            currentTopics = currentTopics.filter(
-                topic => topic.id !== topicId
-            );
+        currentTopics = currentTopics.filter(
+            topic => topic.id !== topicId
+        );
 
-            renderTopics(currentTopics);
+        renderTopics(currentTopics);
 
-        } else {
-            alert("You must have at least one study topic!");
-        }
+    } else {
+        alert("You must have at least one study topic!");
     }
 
+    return;
+}
     const topic = currentTopics.find(topic => topic.id === topicId);
 
     if (!topic) return;
