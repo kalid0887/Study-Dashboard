@@ -185,8 +185,10 @@ git push
                                 </div>
                             </div>
 
-                            <h2 class="text-3xl font-bold text-gray-900 mt-4">12</h2>
-                            <p class="text-sm text-gray-500 mt-1">Across 5 core categories</p>
+                           <h2 id="total-topics" class="text-3xl font-bold text-gray-900 mt-4">0</h2>
+<p id="total-topics-description" class="text-sm text-gray-500 mt-1">
+    Across 0 core categories
+</p>
                         </div>
 
                         <!-- Completed Topics -->
@@ -201,8 +203,10 @@ git push
                                 </div>
                             </div>
 
-                            <h2 class="text-3xl font-bold text-gray-900 mt-4">5</h2>
-                            <p class="text-sm text-gray-500 mt-1">7 topics remaining</p>
+                            <h2 id="completed-topics" class="text-3xl font-bold text-gray-900 mt-4">0</h2>
+<p id="completed-topics-description" class="text-sm text-gray-500 mt-1">
+    0 topics remaining
+</p>
                         </div>
 
                         <!-- Completion Rate -->
@@ -217,8 +221,8 @@ git push
                                 </div>
                             </div>
 
-                            <h2 class="text-3xl font-bold text-gray-900 mt-4">42%</h2>
-                            <p class="text-sm text-gray-500 mt-1">Steady weekly momentum</p>
+                            <h2 id="completion-rate" class="text-3xl font-bold text-gray-900 mt-4">0%</h2>
+<p class="text-sm text-gray-500 mt-1">Based on completed topics</p>
                         </div>
 
                         <!-- Average Difficulty -->
@@ -233,8 +237,8 @@ git push
                                 </div>
                             </div>
 
-                            <h2 class="text-3xl font-bold text-gray-900 mt-4">3.2/5</h2>
-                            <p class="text-sm text-gray-500 mt-1">Balanced challenge level</p>
+                            <h2 id="average-difficulty" class="text-3xl font-bold text-gray-900 mt-4">0.0/5</h2>
+<p class="text-sm text-gray-500 mt-1">Average topic difficulty</p>
                         </div>
 
                     </div>
@@ -242,29 +246,32 @@ git push
                     <!-- Overall Study Progress -->
                     <div class="w-full bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
 
-                        <!-- Progress heading -->
-                        <div class="flex items-center justify-between mb-2">
-                            <div>
-                                <h2 class="text-base font-semibold text-gray-900">
-                                    Overall Study Progress
-                                </h2>
+    <!-- Progress heading -->
+    <div class="flex items-center justify-between mb-2">
+        <div>
+            <h2 class="text-base font-semibold text-gray-900">
+                Overall Study Progress
+            </h2>
 
-                                <p class="text-sm text-gray-500 mt-1">
-                                    5 of 12 topics completed toward your current learning milestone
-                                </p>
-                            </div>
+            <p id="progress-count" class="text-sm text-gray-500 mt-1">
+                0 of 0 topics completed toward your current learning milestone
+            </p>
+        </div>
 
-                            <span class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
-                                42%
-                            </span>
-                        </div>
+        <span id="progress-percentage"
+              class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+            0%
+        </span>
+    </div>
 
-                        <!-- Progress bar -->
-                        <div class="w-full h-3 bg-indigo-100 rounded-full overflow-hidden mt-6">
-                            <div class="h-full w-[42%] bg-indigo-700 rounded-full"></div>
-                        </div>
+    <!-- Progress bar -->
+    <div class="w-full h-3 bg-indigo-100 rounded-full overflow-hidden mt-6">
+        <div id="progress-bar"
+             class="h-full w-0 bg-indigo-700 rounded-full transition-all duration-500">
+        </div>
+    </div>
 
-                    </div>
+</div>
 
                 </section>
                     <section id="study-topics" class="mt-10 space-y-6">
@@ -566,7 +573,10 @@ git push
                         <option value="5">5 - Very Hard</option>
 
                     </select>
-                    <p id="study-time-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                   <p id="difficulty-error"
+   class="text-red-500 text-xs mt-1 hidden"></p>
+   <p id="study-time-error"
+   class="text-red-500 text-xs mt-1 hidden"></p>
                 </div>
 
                 <div>

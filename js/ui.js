@@ -1,85 +1,19 @@
+// Topics list
 const topicsContainer = document.querySelector("#topics-container")
 
-let currentTopics = []
-
-// implement search function 
+// Search, filter and sort
 const searchInput = document.querySelector("#topic-search");
-
 const categoryFilter = document.querySelector("#category-filter")
 const sortFilter = document.querySelector("#sort-filter")
+
+// Modal
 const addTopicBtn = document.querySelector("#add-topic-btn")
 const topicModal = document.querySelector("#topic-modal");
 const closeModalBtn = document.querySelector("#close-modal-btn");
 const cancelModalBtn = document.querySelector("#cancel-modal-btn");
+
+// Form
 const topicForm = document.querySelector("#topic-form");
-
-
-// Open modal
-addTopicBtn.addEventListener("click", function() {
-    topicModal.classList.remove("hidden");
-});
-
-// Close modal
-closeModalBtn.addEventListener("click", function() {
-    topicModal.classList.add("hidden");
-});
-
-// Cancel modal
-cancelModalBtn.addEventListener("click", function() {
-    topicModal.classList.add("hidden");
-});
-
-
-
-function applyFilters() {
-
-    const searchTerm = searchInput.value.toLowerCase().trim();
-    const selectedCategory = categoryFilter.value;
-    const selectedSort = sortFilter.value;
-
-    let filteredTopics = currentTopics.filter(topic => {
-
-        const matchesSearch =
-            topic.title.toLowerCase().includes(searchTerm) ||
-            topic.description.toLowerCase().includes(searchTerm);
-
-        const matchesCategory =
-            selectedCategory === "all" ||
-            topic.category.toLowerCase() === selectedCategory;
-
-        return matchesSearch && matchesCategory;
-
-    });
-
-    // Sorting
-    if (selectedSort === "newest") {
-
-        filteredTopics.sort((a, b) =>
-            new Date(b.createdAt) - new Date(a.createdAt)
-        );
-
-    } else if (selectedSort === "easiest") {
-
-        filteredTopics.sort((a, b) =>
-            a.difficulty - b.difficulty
-        );
-
-    } else if (selectedSort === "alphabetical") {
-
-        filteredTopics.sort((a, b) =>
-            a.title.localeCompare(b.title)
-        );
-
-    }
-
-    renderTopics(filteredTopics, false);
-}
-searchInput.addEventListener("input", applyFilters);
-
-categoryFilter.addEventListener("change", applyFilters);
-sortFilter.addEventListener("change", applyFilters);
-
-
 const titleInput = document.querySelector("#topic-title");
 const descriptionInput = document.querySelector("#topic-description");
 const categoryInput = document.querySelector("#topic-category");
@@ -93,147 +27,46 @@ const categoryError = document.querySelector("#category-error");
 const difficultyError = document.querySelector("#difficulty-error");
 const studyTimeError = document.querySelector("#study-time-error");
 
-// Display error
-function showError(input, errorElement, message) {
-    errorElement.innerHTML = message;
-    errorElement.classList.remove("hidden");
+// Progress bar
+const progressCount = document.querySelector("#progress-count");
+const progressPercentage = document.querySelector("#progress-percentage");
+const progressBar = document.querySelector("#progress-bar");
 
-    input.classList.add("border-red-500");
-    input.classList.remove("border-gray-300");
-}
+// 
+// Dashboard statistics
+const totalTopicsElement = document.querySelector("#total-topics");
+const totalTopicsDescription = document.querySelector("#total-topics-description");
 
-// Clear error
-function clearError(input, errorElement) {
-    errorElement.innerHTML = "";
-    errorElement.classList.add("hidden");
+const completedTopicsElement = document.querySelector("#completed-topics");
+const completedTopicsDescription = document.querySelector("#completed-topics-description");
 
-    input.classList.remove("border-red-500");
-    input.classList.add("border-gray-300");
-}
+const completionRateElement = document.querySelector("#completion-rate");
 
-// Form submission
-topicForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+const averageDifficultyElement = document.querySelector("#average-difficulty");
 
-    let isValid = true;
 
-    // Clear previous errors
-    clearError(titleInput, titleError);
-    clearError(descriptionInput, descriptionError);
-    clearError(categoryInput, categoryError);
-    clearError(difficultyInput, difficultyError);
-    clearError(studyTimeInput, studyTimeError);
+// =====================================================
+// STATE
+// =====================================================
 
-    // 1. Validate title
-    const title = titleInput.value.trim();
+let currentTopics = []
 
-    if (title === "") {
-        showError(titleInput, titleError,
-            "Topic title cannot be empty!");
-        isValid = false;
-    }
 
-    // 2. Validate description
-    const description = descriptionInput.value.trim();
-
-    if (description === "") {
-        showError(descriptionInput, descriptionError,
-            "Description cannot be empty!");
-        isValid = false;
-    }
-
-    // 3. Validate category
-    const category = categoryInput.value;
-
-    if (category === "") {
-        showError(categoryInput, categoryError,
-            "Please select a category!");
-        isValid = false;
-    }
-
-    // 4. Validate difficulty
-    const difficulty = Number(difficultyInput.value);
-
-    if (!Number.isInteger(difficulty) ||
-        difficulty < 1 || difficulty > 5) {
-
-        showError(difficultyInput, difficultyError,
-            "Difficulty must be between 1 and 5!");
-        isValid = false;
-    }
-
-    // 5. Validate study time
-    const studyTime = Number(studyTimeInput.value);
-
-    if (studyTimeInput.value.trim() === "" ||
-        !Number.isFinite(studyTime) || studyTime <= 0) {
-
-        showError(studyTimeInput, studyTimeError,
-            "Study time must be greater than zero!");
-        isValid = false;
-    }
-
-    // Stop if validation fails
-    if (!isValid) return;
-
-    // Create new topic
-    const newTopic = {
-        id: Math.max(0, ...currentTopics.map(topic => topic.id)) + 1,
-        title: title,
-        description: description,
-        category: category,
-        difficulty: difficulty,
-        studyTime: studyTime,
-        completed: false,
-        createdAt: new Date().toISOString()
-    };
-
-    currentTopics.push(newTopic);
-
-    topicForm.reset();
-    topicModal.classList.add("hidden");
-
-    applyFilters();
-});
-
-titleInput.addEventListener("input", () => {
-    if (titleInput.value.trim() !== "") {
-        clearError(titleInput, titleError);
-    }
-});
-
-descriptionInput.addEventListener("input", () => {
-    if (descriptionInput.value.trim() !== "") {
-        clearError(descriptionInput, descriptionError);
-    }
-});
-
-categoryInput.addEventListener("change", () => {
-    if (categoryInput.value !== "") {
-        clearError(categoryInput, categoryError);
-    }
-});
-
-difficultyInput.addEventListener("change", () => {
-    clearError(difficultyInput, difficultyError);
-});
-
-studyTimeInput.addEventListener("input", () => {
-    if (Number(studyTimeInput.value) > 0) {
-        clearError(studyTimeInput, studyTimeError);
-    }
-});
-
+// =====================================================
+// RENDERING
+// =====================================================
 
 export function renderTopics(topics, updateCurrent = true) {
 
     if (updateCurrent){
         currentTopics = topics
+        updateProgress();
+        updateDashboardStats();
     }
 
     topicsContainer.innerHTML = "";
     if (topics.length === 0) {
-    topicsContainer.innerHTML = `
+        topicsContainer.innerHTML = `
         <div class="col-span-full bg-white border border-gray-200 rounded-xl
                     min-h-[270px] flex flex-col items-center justify-center
                     text-center p-6">
@@ -268,8 +101,8 @@ export function renderTopics(topics, updateCurrent = true) {
         </div>
     `;
 
-    return;
-}
+        return;
+    }
 
 
     topics.forEach(topic => {
@@ -362,10 +195,313 @@ export function renderTopics(topics, updateCurrent = true) {
         </div>
     `;
     });
-
-
 }
 
+
+// =====================================================
+// PROGRESS BAR
+// =====================================================
+
+function updateProgress() {
+    const totalTopics = currentTopics.length;
+
+    const completedTopics = currentTopics.filter(
+        topic => topic.completed
+    ).length;
+
+    const percentage = totalTopics === 0
+        ? 0
+        : Math.round((completedTopics / totalTopics) * 100);
+
+    progressCount.textContent =
+        `${completedTopics} of ${totalTopics} topics completed toward your current learning milestone`;
+
+    progressPercentage.textContent = `${percentage}%`;
+
+    progressBar.style.width = `${percentage}%`;
+}
+
+
+//UPDATE DASHBOARD STATUS
+
+function updateDashboardStats() {
+    const totalTopics = currentTopics.length;
+
+    const completedTopics = currentTopics.filter(
+        topic => topic.completed
+    ).length;
+
+    const remainingTopics = totalTopics - completedTopics;
+
+    // Calculate average difficulty
+    const totalDifficulty = currentTopics.reduce(
+        (sum, topic) => sum + topic.difficulty,
+        0
+    );
+
+    const averageDifficulty = totalTopics === 0
+        ? 0
+        : totalDifficulty / totalTopics;
+
+    // Calculate completion rate
+    const completionRate = totalTopics === 0
+        ? 0
+        : Math.round((completedTopics / totalTopics) * 100);
+
+    // Update Total Topics card
+    totalTopicsElement.textContent = totalTopics;
+
+    const categories = new Set(
+        currentTopics.map(topic => topic.category)
+    );
+
+    totalTopicsDescription.textContent =
+        `Across ${categories.size} core categories`;
+
+    // Update Completed Topics card
+    completedTopicsElement.textContent = completedTopics;
+
+    completedTopicsDescription.textContent =
+        `${remainingTopics} topics remaining`;
+
+    // Update Completion Rate card
+    completionRateElement.textContent = `${completionRate}%`;
+
+    // Update Average Difficulty card
+    averageDifficultyElement.textContent =
+        `${averageDifficulty.toFixed(1)}/5`;
+}
+
+// =====================================================
+// SEARCH, FILTER AND SORT
+// =====================================================
+
+// implement search function
+function applyFilters() {
+
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const selectedCategory = categoryFilter.value;
+    const selectedSort = sortFilter.value;
+
+    let filteredTopics = currentTopics.filter(topic => {
+
+        const matchesSearch =
+            topic.title.toLowerCase().includes(searchTerm) ||
+            topic.description.toLowerCase().includes(searchTerm);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            topic.category.toLowerCase() === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    // Sorting
+    if (selectedSort === "newest") {
+
+        filteredTopics.sort((a, b) =>
+            new Date(b.createdAt) - new Date(a.createdAt)
+        );
+
+    } else if (selectedSort === "easiest") {
+
+        filteredTopics.sort((a, b) =>
+            a.difficulty - b.difficulty
+        );
+
+    } else if (selectedSort === "alphabetical") {
+
+        filteredTopics.sort((a, b) =>
+            a.title.localeCompare(b.title)
+        );
+
+    }
+
+    renderTopics(filteredTopics, false);
+}
+
+
+// =====================================================
+// FORM ERROR HELPERS
+// =====================================================
+
+// Display error
+function showError(input, errorElement, message) {
+    errorElement.innerHTML = message;
+    errorElement.classList.remove("hidden");
+
+    input.classList.add("border-red-500");
+    input.classList.remove("border-gray-300");
+}
+
+// Clear error
+function clearError(input, errorElement) {
+    errorElement.innerHTML = "";
+    errorElement.classList.add("hidden");
+
+    input.classList.remove("border-red-500");
+    input.classList.add("border-gray-300");
+}
+
+
+// =====================================================
+// EVENT LISTENERS: SEARCH, FILTER AND SORT
+// =====================================================
+
+searchInput.addEventListener("input", applyFilters);
+categoryFilter.addEventListener("change", applyFilters);
+sortFilter.addEventListener("change", applyFilters);
+
+
+// =====================================================
+// EVENT LISTENERS: MODAL
+// =====================================================
+
+// Open modal
+addTopicBtn.addEventListener("click", function() {
+    topicModal.classList.remove("hidden");
+});
+
+// Close modal
+closeModalBtn.addEventListener("click", function() {
+    topicModal.classList.add("hidden");
+});
+
+// Cancel modal
+cancelModalBtn.addEventListener("click", function() {
+    topicModal.classList.add("hidden");
+});
+
+
+// =====================================================
+// EVENT LISTENERS: FORM SUBMISSION
+// =====================================================
+
+topicForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    console.log("Form submission started");
+    let isValid = true;
+
+    // Clear previous errors
+    clearError(titleInput, titleError);
+    clearError(descriptionInput, descriptionError);
+    clearError(categoryInput, categoryError);
+    clearError(difficultyInput, difficultyError);
+    clearError(studyTimeInput, studyTimeError);
+
+    // 1. Validate title
+    const title = titleInput.value.trim();
+
+    if (title === "") {
+        showError(titleInput, titleError,
+            "Topic title cannot be empty!");
+        isValid = false;
+    }
+
+    // 2. Validate description
+    const description = descriptionInput.value.trim();
+
+    if (description === "") {
+        showError(descriptionInput, descriptionError,
+            "Description cannot be empty!");
+        isValid = false;
+    }
+
+    // 3. Validate category
+    const category = categoryInput.value;
+
+    if (category === "") {
+        showError(categoryInput, categoryError,
+            "Please select a category!");
+        isValid = false;
+    }
+
+    // 4. Validate difficulty
+    const difficulty = Number(difficultyInput.value);
+
+    if (!Number.isInteger(difficulty) ||
+        difficulty < 1 || difficulty > 5) {
+
+        showError(difficultyInput, difficultyError,
+            "Difficulty must be between 1 and 5!");
+        isValid = false;
+    }
+
+    // 5. Validate study time
+    const studyTime = Number(studyTimeInput.value);
+
+    if (studyTimeInput.value.trim() === "" ||
+        !Number.isFinite(studyTime) || studyTime <= 0) {
+
+        showError(studyTimeInput, studyTimeError,
+            "Study time must be greater than zero!");
+        isValid = false;
+    }
+
+    // Stop if validation fails
+    if (!isValid) return;
+
+    // Create new topic
+    const newTopic = {
+        id: Math.max(0, ...currentTopics.map(topic => topic.id)) + 1,
+        title: title,
+        description: description,
+        category: category,
+        difficulty: difficulty,
+        studyTime: studyTime,
+        completed: false,
+        createdAt: new Date().toISOString()
+    };
+
+    currentTopics.push(newTopic);
+
+updateProgress();
+updateDashboardStats();
+
+topicForm.reset();
+topicModal.classList.add("hidden");
+
+applyFilters();
+});
+
+
+// =====================================================
+// EVENT LISTENERS: LIVE VALIDATION
+// =====================================================
+
+titleInput.addEventListener("input", () => {
+    if (titleInput.value.trim() !== "") {
+        clearError(titleInput, titleError);
+    }
+});
+
+descriptionInput.addEventListener("input", () => {
+    if (descriptionInput.value.trim() !== "") {
+        clearError(descriptionInput, descriptionError);
+    }
+});
+
+categoryInput.addEventListener("change", () => {
+    if (categoryInput.value !== "") {
+        clearError(categoryInput, categoryError);
+    }
+});
+
+difficultyInput.addEventListener("change", () => {
+    clearError(difficultyInput, difficultyError);
+});
+
+studyTimeInput.addEventListener("input", () => {
+    if (Number(studyTimeInput.value) > 0) {
+        clearError(studyTimeInput, studyTimeError);
+    }
+});
+
+
+// =====================================================
+// EVENT LISTENERS: TOPIC CARD ACTIONS
+// =====================================================
 
 topicsContainer.addEventListener("click", function (event) {
     const button = event.target.closest("button[data-id]");
@@ -377,32 +513,33 @@ topicsContainer.addEventListener("click", function (event) {
 
     if (action === "delete") {
 
-    if (currentTopics.length > 1) {
+        if (currentTopics.length > 1) {
 
-        currentTopics = currentTopics.filter(
-            topic => topic.id !== topicId
-        );
+            currentTopics = currentTopics.filter(
+                topic => topic.id !== topicId
+            );
 
-        renderTopics(currentTopics);
+            renderTopics(currentTopics);
 
-    } else {
-        alert("You must have at least one study topic!");
+        } else {
+            alert("You must have at least one study topic!");
+        }
+
+        return;
     }
 
-    return;
-}
+    const clearFiltersBtn = document.querySelector("#clear-filters-btn");
 
-const clearFiltersBtn = document.querySelector("#clear-filters-btn");
+    if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener("click", function() {
+            searchInput.value = "";
+            categoryFilter.value = "all";
+            sortFilter.value = "newest";
 
-if (clearFiltersBtn) {
-    clearFiltersBtn.addEventListener("click", function() {
-        searchInput.value = "";
-        categoryFilter.value = "all";
-        sortFilter.value = "newest";
+            applyFilters();
+        });
+    }
 
-        applyFilters();
-    });
-}
     const topic = currentTopics.find(topic => topic.id === topicId);
 
     if (!topic) return;
